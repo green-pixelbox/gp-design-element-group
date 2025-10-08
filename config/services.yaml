@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  GreenPixelbox\GpDesignElementGroup\:
+    resource: ../src
+    exclude: ../src/{ContaoManager,GpDesignElementGroupBundle.php}

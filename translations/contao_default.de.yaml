@@ -1,0 +1,27 @@
+CTE:
+  gp_design_element_group:
+        - Elementgruppe GP
+        - Erzeugt eine Gruppe, welche man gestalten kann mit z.B. Hintergrundbildern usw.
+tl_content:
+  background_headline_legend:
+    Hintergrund (Bild oder Video)
+  gp_deg_background_switch:
+    - Hintergrund auswählen
+  gp_deg_background_switch_1:
+    - Bild hinzufügen
+  gp_deg_background_switch_2:
+    - Video hinzufügen
+  gp_deg_ObjectPositionX:
+    - Position x-Achse in %
+    - 50 = mittig; 0 = linksbündig; 100 = rechtsbündig;
+  gp_deg_ObjectPositionY:
+    - Position y-Achse in %
+    - 50 = mittig; 0 = oben; 100 = unten;
+  gp_deg_overwriteMeta:
+    - Alternativer Text und Bildtitel überschreiben
+  gp_deg_VideoPositionX:
+    - Position x-Achse in %
+    - 50 = mittig; 0 = linksbündig; 100 = rechtsbündig;
+  gp_deg_VideoPositionY:
+    - Position y-Achse in %
+    - 50 = mittig; 0 = oben; 100 = unten;

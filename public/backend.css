@@ -1,0 +1,7 @@
+.content-gp-design-element-group > .cte_gp_design_element_group {
+    display: block;
+    margin-bottom: 10px !important;
+}
+.content-gp-design-element-group.with-background-video > .gp_deg_background-video > figure > video{
+    max-width: 320px;
+}

@@ -1,0 +1,67 @@
+{% extends "@Contao/content_element/_base.html.twig" %}
+{% use "@Contao/component/_figure.html.twig" %}
+
+{% if gp_deg_background_switch == '1' %}
+    {% set attributes = attrs()
+        .addClass('with-background-image')
+        .mergeWith(attributes|default)
+    %}
+{% endif %}
+{% if gp_deg_background_switch == '2' %}
+    {% set attributes = attrs()
+        .addClass('with-background-video')
+        .mergeWith(attributes|default)
+    %}
+{% endif %}
+
+{% block content %}
+    {% if as_editor_view %}
+        {% if element_css_classes is not empty or ((player_sources is not empty and gp_deg_background_switch == '2') or (singleSRC and gp_deg_background_switch == '1')) %}
+            <div class="cte_gp_design_element_group tl_gray">
+                <span class="upper">
+                    {% if singleSRC and gp_deg_background_switch == '1' %} mit_Hintergrundbild {% endif %}
+                    {% if player_sources is not empty and gp_deg_background_switch == '2' %} mit_Hintergrundvideo {% endif %}
+                    {{ element_css_classes is iterable
+                        ? element_css_classes|join(' ')
+                        : (element_css_classes|default('')) }}
+                </span>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% for fragment in nested_fragments %}
+        {{ content_element(fragment) }}
+    {% endfor %}
+
+    {% if gp_deg_background_switch == '1' %}
+        <div class="gp_deg_background-image"
+             style="--obj-x: {{ gp_deg_ObjectPositionX|e('html_attr') }}; --obj-y: {{ gp_deg_ObjectPositionY|e('html_attr') }};">
+            {% set options = {} %}
+            {% if gp_deg_overwriteMeta %}
+                {% set options = options|merge({
+                    metadata: { alt: alt, title: imageTitle }
+                }) %}
+            {% endif %}
+            {% if singleSRC %}
+                {% set fig = figure(singleSRC, size ?? null, options) %}
+                {% with { figure: fig } %}
+                    {{ block('figure_component') }}
+                {% endwith %}
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if gp_deg_background_switch == '2' %}
+        {% if player_sources is not empty %}
+        <div class="gp_deg_background-video"
+             style="--obj-x: {{ gp_deg_VideoPositionX|e('html_attr') }}; --obj-y: {{ gp_deg_VideoPositionY|e('html_attr') }};">
+            <figure>
+                <video {{ playerAttributes }} {% if playerPreload is not empty %} preload="{{ playerPreload|e('html_attr') }}" {% endif %}>
+                    <source src="{{ playerSRC|e('url') }}{% if range is not empty %}{{ range|e('html_attr') }}{% endif %}" type="{{ mime|e('html_attr') }}">
+                </video>
+            </figure>
+        </div>
+        {% endif %}
+    {% endif %}
+
+{% endblock %}
