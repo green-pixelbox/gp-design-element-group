@@ -28,6 +28,12 @@ class GpDesignElementGroupController extends AbstractContentElementController
 {
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
+        // CSS einfuegen
+        $css = 'bundles/gpdesignelementgroup/gp-design-element-group.css';
+        if (!\in_array($css, $GLOBALS['TL_CSS'] ?? [], true)) {
+            $GLOBALS['TL_CSS'][] = $css;
+        }
+
         // Bild
         $template->set('gp_deg_ObjectPositionX', (string) ($model->gp_deg_ObjectPositionX.'%' ?? '50%'));
         $template->set('gp_deg_ObjectPositionY', (string) ($model->gp_deg_ObjectPositionY.'%' ?? '50%'));

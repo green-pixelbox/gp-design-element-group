@@ -72,3 +72,8 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['gp_deg_VideoPositionY'] = array
     'sql'                     => "varchar(255) NOT NULL default '50'"
 );
 
+//Backend CSS einfügen
+$beCss = 'bundles/gpdesignelementgroup/backend.css';
+if (!\in_array($beCss, $GLOBALS['TL_CSS'] ?? [], true)) {
+    $GLOBALS['TL_CSS'][] = $beCss;
+}

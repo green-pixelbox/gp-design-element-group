@@ -1,0 +1,5 @@
+# idea Dateien PHP Storm
+/.idea/
+
+# Skip files
+/system/modules/*/.skip
